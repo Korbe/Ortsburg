@@ -1,0 +1,187 @@
+@import '@fontsource/grenze-gotisch/600.css';
+@import '@fontsource/grenze-gotisch/800.css';
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+@import '@fontsource/im-fell-english-sc/400.css';
+@import '@fontsource/alegreya/400.css';
+@import '@fontsource/alegreya/400-italic.css';
+@import '@fontsource/alegreya/700.css';
+@import '@fontsource/alegreya/800.css';
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+/* ------------------------------------------------------------------
+   Design-Tokens – abgeleitet aus der gedruckten Speisekarte
+   ------------------------------------------------------------------ */
+@theme {
+    --font-gothic: 'Grenze Gotisch', 'UnifrakturMaguntia', serif;
+    --font-fell: 'IM Fell English', Georgia, serif;
+    --font-caps: 'IM Fell English SC', Georgia, serif;
+    --font-serif: 'Alegreya', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Alegreya', Georgia, serif;
+
+    --color-parchment-50: #fdf8ec;
+    --color-parchment-100: #f9efd6;
+    --color-parchment-200: #f2e0b5;
+    --color-parchment-300: #e8cb8c;
+    --color-parchment-400: #d9b066;
+
+    --color-gold-400: #d6a756;
+    --color-gold-500: #b8863b;
+    --color-gold-600: #946726;
+
+    --color-wood-500: #7a4a26;
+    --color-wood-600: #5e3819;
+    --color-wood-700: #482a13;
+    --color-wood-800: #33200f;
+    --color-wood-900: #22150a;
+
+    --color-ink: #2b1c10;
+
+    --color-forest-400: #5d7a4a;
+    --color-forest-500: #46613a;
+    --color-forest-600: #34502e;
+    --color-forest-700: #263c22;
+    --color-forest-800: #1a2b18;
+
+    --color-wine-500: #9a3328;
+    --color-wine-600: #7d261e;
+
+    --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+    @keyframes rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+    body {
+        @apply bg-wood-800 font-serif text-ink;
+        font-size: 1.0625rem;
+    }
+    ::selection {
+        @apply bg-gold-400/60 text-wood-900;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+}
+
+/* Pergament-Papier mit leichter Körnung und gealterten Rändern */
+@utility paper {
+    background-color: var(--color-parchment-100);
+    background-image:
+        radial-gradient(ellipse at center, transparent 55%, rgb(150 95 35 / 0.22) 100%),
+        radial-gradient(circle at 20% 15%, rgb(255 250 235 / 0.7), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgb(214 167 86 / 0.18), transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-caps text-lg tracking-wide transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+@layer components {
+    /* Dunkles Holz */
+    .wood {
+        background-color: var(--color-wood-800);
+        background-image:
+            linear-gradient(180deg, rgb(0 0 0 / 0.25), transparent 30%, transparent 70%, rgb(0 0 0 / 0.35)),
+            repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 2px, transparent 2px 9px),
+            repeating-linear-gradient(90deg, transparent 0 160px, rgb(0 0 0 / 0.35) 160px 162px),
+            repeating-linear-gradient(1.2deg, rgb(122 74 38 / 0.16) 0 1px, transparent 1px 6px),
+            repeating-linear-gradient(-0.6deg, rgb(0 0 0 / 0.12) 0 2px, transparent 2px 23px);
+    }
+
+    /* Rot-weiß karierte Tischdecke */
+    .gingham {
+        background-color: #fbf3e4;
+        background-image:
+            linear-gradient(90deg, rgb(170 38 32 / 0.55) 50%, transparent 50%),
+            linear-gradient(0deg, rgb(170 38 32 / 0.55) 50%, transparent 50%);
+        background-size: 28px 28px;
+    }
+
+    /* Gerahmte Karte wie auf der Speisekarte – doppelter Rahmen */
+    .frame {
+        @apply paper relative rounded-[14px];
+        box-shadow:
+            inset 0 0 0 2px var(--color-wood-600),
+            inset 0 0 0 6px var(--color-parchment-100),
+            inset 0 0 0 7px rgb(94 56 25 / 0.55),
+            0 18px 40px -18px rgb(20 10 4 / 0.7);
+    }
+
+    /* Grünes Spruchband mit eingekerbten Enden */
+    .ribbon {
+        @apply relative inline-block px-10 py-1.5 font-fell italic text-parchment-50;
+        background: linear-gradient(180deg, var(--color-forest-500), var(--color-forest-700));
+        clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%);
+        text-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
+        filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.25));
+    }
+    .ribbon::before {
+        content: '';
+        position: absolute;
+        inset: 4px 18px;
+        border-top: 1px solid rgb(232 203 140 / 0.55);
+        border-bottom: 1px solid rgb(232 203 140 / 0.55);
+        pointer-events: none;
+    }
+    .ribbon-wine {
+        background: linear-gradient(180deg, var(--color-wine-500), var(--color-wine-600));
+    }
+
+    /* Punktierte Linie zwischen Gericht und Preis */
+    .leader {
+        flex: 1;
+        min-width: 1.5rem;
+        border-bottom: 2px dotted rgb(72 42 19 / 0.45);
+        transform: translateY(-0.3em);
+    }
+
+    .btn-gold {
+        @apply btn bg-linear-to-b from-gold-400 to-gold-600 text-wood-900 shadow-lg shadow-black/30 hover:brightness-110;
+    }
+    .btn-ghost {
+        @apply btn border border-parchment-300/60 text-parchment-100 hover:bg-parchment-100/10;
+    }
+    .btn-forest {
+        @apply btn bg-linear-to-b from-forest-500 to-forest-700 text-parchment-50 shadow-md shadow-black/20 hover:brightness-110;
+    }
+
+    .gold-text {
+        background: linear-gradient(180deg, #e9c477 0%, #b8863b 45%, #6e4418 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+/* Illustrationen weich in das Papier übergehen lassen */
+.vignette {
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 74%);
+    mask-image: radial-gradient(ellipse at center, #000 52%, transparent 74%);
+}
+
+/* Einblenden beim Scrollen */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+}
