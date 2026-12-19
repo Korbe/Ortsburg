@@ -101,10 +101,7 @@ before('deploy', 'deploy:check_local');
 after('deploy:vendors', 'assets:build');
 after('assets:build', 'assets:upload');
 
-// The queue worker (systemd: mesync-queue) ends after its current job and is started
-// again by systemd in the new release; nginx doesn't need a reload (config unchanged)
 after('deploy:success', 'fpm:reload');
-after('deploy:success', 'artisan:queue:restart');
 
 after('deploy:setup', 'deploy:unlock');
 after('deploy:failed', 'deploy:unlock');
